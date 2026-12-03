@@ -36,7 +36,7 @@ jobs:
 
       - name: Locate Android project root
         run: |
-          MANIFEST=$(find . -maxdepth 4 -path '*/app/src/main/AndroidManifest.xml' -not -path '*/.git/*' | head -n 1)
+          MANIFEST=$(find . -maxdepth 6 -path '*/app/src/main/AndroidManifest.xml' -not -path '*/.git/*' | head -n 1)
           if [ -z "$MANIFEST" ]; then
             echo "::error::app/src/main/AndroidManifest.xml not found in this branch."
             echo "Files currently in repo (depth 3):"
